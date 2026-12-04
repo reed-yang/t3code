@@ -1239,6 +1239,33 @@ describe("live activity alert decisions", () => {
       preferences,
     });
     expect(alert).toEqual({ title: "Blocked thread", body: "Approval: Project" });
+
+    const approval = { ...aggregate, activities: [attentionRow] };
+    const input = {
+      ...aggregate,
+      activities: [{ ...attentionRow, phase: "waiting_for_input" as const, status: "Input" }],
+    };
+    expect(
+      AgentActivityAlerts.alertForAttentionTransition({
+        previousAggregate: approval,
+        nextAggregate: input,
+        preferences,
+      }),
+    ).toEqual({ title: "Blocked thread", body: "Input: Project" });
+    expect(
+      AgentActivityAlerts.alertForAttentionTransition({
+        previousAggregate: input,
+        nextAggregate: input,
+        preferences,
+      }),
+    ).toBeNull();
+    expect(
+      AgentActivityAlerts.alertForAttentionTransition({
+        previousAggregate: approval,
+        nextAggregate: input,
+        preferences: { ...preferences, notifyOnInput: false },
+      }),
+    ).toBeNull();
   });
 
   it("stays silent without a delivered baseline so replays cannot buzz", () => {

@@ -67,13 +67,13 @@ function alertAllowedForPhase(
 // A missing baseline is a replay, not a transition that should buzz the phone.
 export function attentionTransitionRows(input: TransitionInput) {
   if (input.previousAggregate === null) return [];
-  const previouslyAttention = new Set(
-    input.previousAggregate.activities.filter((row) => isAttentionPhase(row.phase)).map(rowKey),
+  const previousPhases = new Map(
+    input.previousAggregate.activities.map((row) => [rowKey(row), row.phase]),
   );
   return input.nextAggregate.activities.filter(
     (row) =>
       isAttentionPhase(row.phase) &&
-      !previouslyAttention.has(rowKey(row)) &&
+      previousPhases.get(rowKey(row)) !== row.phase &&
       alertAllowedForPhase(input.preferences, row.phase),
   );
 }
