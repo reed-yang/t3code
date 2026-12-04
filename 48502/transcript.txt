@@ -1,0 +1,34 @@
+2026-12-04T02:30:58.395Z head spawn initial PID 49033
+2026-12-04T02:30:58.396Z base spawn initial PID 49034
+2026-12-04T02:31:02.887Z base listening at http://127.0.0.1:53410; lsof verified PID 49034 has $RT/base/state/userdata/statev2.sqlite open
+2026-12-04T02:31:02.895Z base spawn web PID 49171
+2026-12-04T02:31:02.909Z head listening at http://127.0.0.1:53412; lsof verified PID 49033 has $RT/head/state/userdata/statev2.sqlite open
+2026-12-04T02:31:02.930Z head spawn web PID 49175
+2026-12-04T02:31:04.013Z head created git project via source CLI: 07efcd72-41bc-480f-954d-f92895076410
+2026-12-04T02:31:04.022Z base created git project via source CLI: 7b4caed2-9f02-4972-84b9-f4dac060c0cd
+Real-clock slot T = 2026-12-04T02:34:00.000Z
+2026-12-04T02:31:07.198Z stopped PID 49033, exit 130
+2026-12-04T02:31:07.199Z head server stopped before T; simulating downtime only now
+2026-12-04T02:31:07.203Z stopped PID 49034, exit 130
+2026-12-04T02:31:07.203Z base server stopped before T; simulating downtime only now
+Holding both stopped until 2026-12-04T02:37:05.000Z
+2026-12-04T02:37:04.958Z base spawn restart PID 58209
+2026-12-04T02:37:04.958Z head spawn restart PID 58210
+2026-12-04T02:37:07.833Z base listening at http://127.0.0.1:53410; lsof verified PID 58209 has $RT/base/state/userdata/statev2.sqlite open
+2026-12-04T02:37:07.845Z base restart ready T+187.8s
+2026-12-04T02:37:07.911Z head listening at http://127.0.0.1:53412; lsof verified PID 58210 has $RT/head/state/userdata/statev2.sqlite open
+2026-12-04T02:37:07.912Z head restart ready T+187.9s
+2026-12-04T02:38:05.972Z head SQL snapshots collected
+2026-12-04T02:38:05.972Z base SQL snapshots collected
+2026-12-04T02:38:16.131Z base Chromium 159.0.8154.6
+tasks Interrupted check | Record the scheduled interrupted check. | Daily at 2:34 AM UTC · Next run in 1d | Failed | Run was interrupted by a server restart. | Daily check | Record the scheduled daily check. | Daily at 2:34 AM UTC · Next run in 1d | Failed | Missed a scheduled run because the server was not running at that time.
+workflows
+2026-12-04T02:38:16.144Z head Chromium 159.0.8154.6
+tasks Interrupted check | Daily check | Interrupted check | Record the scheduled interrupted check. | Daily at 2:34 AM UTC · Next run in 1d | Daily check | Record the scheduled daily check. | Daily at 2:34 AM UTC · Next run in 1d
+workflows Interrupted check | Daily check | record-tick | record-tick trigger:record-tick/daily:02:34:all:2026-12-04T02:34:00.000Z | record-tick trigger:record-tick/daily:02:34:all:2026-12-04T02:34:00.000Z | record-tick trigger:record-tick/daily:02:34:all:2026-12-04T02:34:00.000Z | record-tick
+2026-12-04T02:38:16.380Z stopped PID 58210, exit 130
+2026-12-04T02:38:16.559Z stopped PID 58209, exit 130
+2026-12-04T02:38:16.689Z stopped PID 49175, exit 143
+2026-12-04T02:38:16.815Z stopped PID 49171, exit 143
+2026-12-04T02:38:16.816Z base both loopback ports closed
+2026-12-04T02:38:16.816Z head both loopback ports closed

@@ -1,0 +1,887 @@
+Scope: all 45 workspace projects
+✓ Lockfile passes supply-chain policies (verified 10m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: $RT/Library/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 304, reused 304, downloaded 0, added 289
+Progress: resolved 555, reused 555, downloaded 0, added 540
+Progress: resolved 732, reused 732, downloaded 0, added 717
+Progress: resolved 950, reused 950, downloaded 0, added 935
+Progress: resolved 1210, reused 1210, downloaded 0, added 1195
+Progress: resolved 1608, reused 1608, downloaded 0, added 1593
+Progress: resolved 1894, reused 1894, downloaded 0, added 1879
+Packages: +2054
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 2054, reused 2050, downloaded 0, added 2054, done
+Agent skills awaiting approval: blume, e2e.
+Run "pnpm approve" to review them.
+. prepare$ vp config --no-agent
+. prepare: Done
+
+devDependencies:
++ @coderabbitai/config 1.2.0
++ @effect/tsgo 0.67.1
++ @shadcn/lint 0.1.5
++ @types/node 24.12.4
++ knip 6.34.0
++ vite-plus 1.8.0
+
+Done in 16.1s using pnpm v12.14.0
+
+ RUN  e2e v0.24.0 ~/Documents/t3code/.repos/t3-proof-48498/scripts
+      run 01a23eea-4e79-7301-a601-437a89717a1a · targets: web
+
+ ✓ target "web" command at http://127.0.0.1:54891/.well-known/t3/environment ready 4.48s
+stdout | |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts > A fork of a moved thread stays a thread of this machine
+moved source here: departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9
+control fork: {"move":"none","page":{"path":"/d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-control","title":"Source checkout / Fork of the thread that stayed - T3 Code (Dev)"},"send":"accepted"}
+moved fork: {"move":"departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9","page":{"path":"/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread:import:3022380ed568b4f52e795b1ac18f70c9","title":"Destination checkout / Ready to move - T3 Code (Dev)"},"send":"refused: This thread moved to Scenario. Continue it there."}
+   × |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts > A fork of a moved thread stays a thread of this machine 30.08s
+     → expected {"move":"departed to Scenario as thread:import:3022380ed568b4f5…
+ ❯ |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts (1 test | 1 failed) 30.08s
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts > A fork of a moved thread stays a thread of this machine
+ASSERTION_FAILED: expected {"move":"departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9","page":"/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread:import:3022380ed568b4f52e795b1ac18f70c9","send":"refused: This thread moved to Scenario. Continue it there."} to equal {"move":"none","page":"/d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved","send":"accepted"}
+ ❯ scenarios/fork-of-moved-thread-stays-here.e2e.ts:184:53
+    182|       const sent = await send("fork-of-moved", "Continue in the fork …
+    183|       await note(`moved fork: ${JSON.stringify({ move, page, send: se…
+    184|       expect({ move, page: page.path, send: sent }).toEqual({
+       |                                                     ^
+    185|         move: "none",
+    186|         page: `/${here}/fork-of-moved`,
+ ❯ at http://127.0.0.1:54891/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread%3Aimport%3A3022380ed568b4f52e795b1ac18f70c9
+ ❯ app 1 error, 3 warnings logged
+   × network error: GET /.well-known/t3/environment net::ERR_CONNECTION_REFUSED
+ ❯ trace .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/trace.md
+ ❯ video .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/video/video.webm
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 0 passed (1)
+      Tests  1 failed | 0 passed (1)
+   Start at  20:37:53
+   Duration  35.30s (startup 4.48s)
+     Traces  .e2e/prove/base/results/ (1 page, trace.md in each test's directory)
+Screenshots  .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png
+             .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png
+             .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png
+
+   Markdown  .e2e/prove/base/summary.md
+
+     Failed  × |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts:184 > A fork of a moved thread stays a thread of this machine
+               ASSERTION_FAILED: expected {"move":"departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9","page":"/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread:import:3022380ed568b4f52e795b1ac18f70c9","send":"refused: This thread moved to Scenario. Continue it there."} to equal {"move":"none","page":"/d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved","send":"accepted"}
+               trace .e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/trace.md
+
+
+ RUN  e2e v0.24.0 ~/Documents/t3code/.repos/t3-proof-48498/scripts
+      run 01a23eeb-2b9e-7f40-a6e1-69ee5fff635a · targets: web
+
+ ✓ target "web" command at http://127.0.0.1:55255/.well-known/t3/environment ready 3.57s
+stdout | |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts > A fork of a moved thread stays a thread of this machine
+moved source here: departed to Scenario as thread:import:8f01321fce867528baa0963846dd0bc8
+control fork: {"move":"none","page":{"path":"/ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-control","title":"Source checkout / Fork of the thread that stayed - T3 Code (Dev)"},"send":"accepted"}
+moved fork: {"move":"none","page":{"path":"/ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-moved","title":"Source checkout / Fork of the moved thread - T3 Code (Dev)"},"send":"accepted"}
+   ✓ |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts > A fork of a moved thread stays a thread of this machine 24.02s
+ ✓ |web| scenarios/fork-of-moved-thread-stays-here.e2e.ts (1 test) 24.02s
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:38:50
+   Duration  28.19s (startup 3.57s)
+     Traces  .e2e/prove/head/results/ (1 page, trace.md in each test's directory)
+Screenshots  .e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png
+             .e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png
+             .e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png
+             .e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-moved-fork-replies.png
+
+   Markdown  .e2e/prove/head/summary.md
+
+{
+  "scenario": "A fork of a moved thread stays a thread of this machine",
+  "failsOnBase": true,
+  "passesOnHead": true,
+  "couldNotRun": null,
+  "baseSha": "32b4ca1e3f476092fdc2a643d297d5a57297af18",
+  "headSha": "1d55ac14a01dfb01dde813d0f1473e8a47ae3943",
+  "verdict": "Proven: the scenario fails on base `32b4ca1e3f` and passes on head `1d55ac14a0`.",
+  "steps": {
+    "base": [
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/mcp:ef7f8105-1638-435c-8d8c-bcef53bcb904",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: \"Thread actions for Ready to move\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"menuitem\", name: \"Continue on another machine…\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: /^Move to /)",
+        "status": "passed"
+      },
+      {
+        "step": "browser.waitForURL /\\/e7d0a8b0-fa37-4051-8a57-1a5832596b1c\\//",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot source-moved",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-control",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot control-fork-replies",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-opened",
+        "status": "passed"
+      }
+    ],
+    "head": [
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/mcp:58a3d3f5-f93d-4de5-89db-c9c7962796bc",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: \"Thread actions for Ready to move\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"menuitem\", name: \"Continue on another machine…\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: /^Move to /)",
+        "status": "passed"
+      },
+      {
+        "step": "browser.waitForURL /\\/e7eb6557-c758-481e-ae85-1f974510c618\\//",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot source-moved",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-control",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot control-fork-replies",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-moved",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-opened",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-replies",
+        "status": "passed"
+      }
+    ]
+  },
+  "captures": [
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-failure.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-moved-fork-replies.png"
+  ],
+  "videos": [
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/video/video.webm",
+    "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/video/video.webm"
+  ],
+  "markdown": "### Scenario: A fork of a moved thread stays a thread of this machine\n\n**Proven: the scenario fails on base `32b4ca1e3f` and passes on head `1d55ac14a0`.**\n\n|  | Base `32b4ca1e3f` | Head `1d55ac14a0` |\n| --- | --- | --- |\n| Result | ❌ failed<br>ASSERTION_FAILED: expected {\"move\":\"departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9\",\"page\":\"/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread:import:3022380ed568b4f52e795b1ac18f70c9\",\"send\":\"refused: This thread moved to Scenario. Continue it there.\"} to equal {\"move\":\"none\",\"page\":\"/d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved\",\"send\":\"accepted\"} | ✅ passed |\n| source moved | ![Base 32b4ca1e3f: source moved](base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png) | ![Head 1d55ac14a0: source moved](head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png) |\n| control fork replies | ![Base 32b4ca1e3f: control fork replies](base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png) | ![Head 1d55ac14a0: control fork replies](head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png) |\n| moved fork opened | ![Base 32b4ca1e3f: moved fork opened](base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png) | ![Head 1d55ac14a0: moved fork opened](head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png) |\n| failure | ![Base 32b4ca1e3f: failure](base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-failure.png) |  |\n| moved fork replies |  | ![Head 1d55ac14a0: moved fork replies](head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-moved-fork-replies.png) |\n",
+  "base": {
+    "sha": "32b4ca1e3f476092fdc2a643d297d5a57297af18",
+    "status": "failed",
+    "title": "A fork of a moved thread stays a thread of this machine",
+    "message": "ASSERTION_FAILED: expected {\"move\":\"departed to Scenario as thread:import:3022380ed568b4f52e795b1ac18f70c9\",\"page\":\"/e7d0a8b0-fa37-4051-8a57-1a5832596b1c/thread:import:3022380ed568b4f52e795b1ac18f70c9\",\"send\":\"refused: This thread moved to Scenario. Continue it there.\"} to equal {\"move\":\"none\",\"page\":\"/d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved\",\"send\":\"accepted\"}",
+    "steps": [
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/mcp:ef7f8105-1638-435c-8d8c-bcef53bcb904",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: \"Thread actions for Ready to move\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"menuitem\", name: \"Continue on another machine…\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: /^Move to /)",
+        "status": "passed"
+      },
+      {
+        "step": "browser.waitForURL /\\/e7d0a8b0-fa37-4051-8a57-1a5832596b1c\\//",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot source-moved",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-control",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot control-fork-replies",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /d09629c4-00c0-4f25-8039-92dd4d0cc25c/fork-of-moved",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-opened",
+        "status": "passed"
+      }
+    ],
+    "captures": [
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-failure.png"
+    ],
+    "videos": [
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/base/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/video/video.webm"
+    ]
+  },
+  "head": {
+    "sha": "1d55ac14a01dfb01dde813d0f1473e8a47ae3943",
+    "status": "passed",
+    "title": "A fork of a moved thread stays a thread of this machine",
+    "steps": [
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/mcp:58a3d3f5-f93d-4de5-89db-c9c7962796bc",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: \"Thread actions for Ready to move\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"menuitem\", name: \"Continue on another machine…\")",
+        "status": "passed"
+      },
+      {
+        "step": "locator.tap getByRole(\"button\", name: /^Move to /)",
+        "status": "passed"
+      },
+      {
+        "step": "browser.waitForURL /\\/e7eb6557-c758-481e-ae85-1f974510c618\\//",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot source-moved",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-control",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot control-fork-replies",
+        "status": "passed"
+      },
+      {
+        "step": "browser.setCookies ",
+        "status": "passed"
+      },
+      {
+        "step": "app.open /ec07db78-a4f1-4522-a3a4-5ec9da1cf600/fork-of-moved",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor getByRole(\"textbox\") → visible",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.url ",
+        "status": "passed"
+      },
+      {
+        "step": "browser.evaluate ",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-opened",
+        "status": "passed"
+      },
+      {
+        "step": "locator.waitFor locator(\"[data-chat-composer-form=\\\"true\\\"]\") >> getByRole(\"button\", name: \"Stop generation\") → hidden",
+        "status": "passed"
+      },
+      {
+        "step": "app.screenshot moved-fork-replies",
+        "status": "passed"
+      }
+    ],
+    "captures": [
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/001-source-moved.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/002-control-fork-replies.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/003-moved-fork-opened.png",
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/screenshots/004-moved-fork-replies.png"
+    ],
+    "videos": [
+      "~/Documents/t3code/.repos/t3-proof-48498/scripts/.e2e/prove/head/results/fork-of-moved-thread-stays-here-a-fork-of-a-moved-thread-stays-a-aaec822564878c0b/attempt-1/video/video.webm"
+    ]
+  }
+}
+prove exit=0

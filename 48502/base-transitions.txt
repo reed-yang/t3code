@@ -1,0 +1,3 @@
+2026-12-04T02:37:04.962Z [["Daily check", 0, "never", null, "2026-12-03T02:34:00.000Z"], ["Interrupted check", 0, "running", null, "2026-12-03T02:34:00.000Z"]]
+2026-12-04T02:37:07.626Z [["Daily check", 0, "never", null, "2026-12-03T02:34:00.000Z"], ["Interrupted check", 1, "failed", "Run was interrupted by a server restart.", "2026-12-05T02:34:00.000Z"]]
+2026-12-04T02:37:07.864Z [["Daily check", 0, "failed", "Missed a scheduled run because the server was not running at that time.", "2026-12-05T02:34:00.000Z"], ["Interrupted check", 1, "failed", "Run was interrupted by a server restart.", "2026-12-05T02:34:00.000Z"]]

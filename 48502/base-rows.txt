@@ -1,0 +1,56 @@
+
+2026-12-04T02:31:06.976Z as written by server, before stop
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:d130c34f-ef2b-4d49-9f65-bb2c8c26c826", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-04T02:34:00.000Z"}, {"task_id": "scheduled-task:cb246054-c03f-4860-9b0c-af58fe41d592", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-04T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-04T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]
+
+2026-12-04T02:31:07.210Z committed offline edits; no other direct database writes
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:d130c34f-ef2b-4d49-9f65-bb2c8c26c826", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-03T02:34:00.000Z"}, {"task_id": "scheduled-task:cb246054-c03f-4860-9b0c-af58fe41d592", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": "2026-12-03T02:34:00.000Z", "last_run_status": "running", "last_run_error": null, "next_run_at": "2026-12-03T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-03T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]
+
+2026-12-04T02:37:44.967Z first post-restart observation
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:d130c34f-ef2b-4d49-9f65-bb2c8c26c826", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "failed", "last_run_error": "Missed a scheduled run because the server was not running at that time.", "next_run_at": "2026-12-05T02:34:00.000Z"}, {"task_id": "scheduled-task:cb246054-c03f-4860-9b0c-af58fe41d592", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 1, "last_run_at": "2026-12-03T02:34:00.000Z", "last_run_status": "failed", "last_run_error": "Run was interrupted by a server restart.", "next_run_at": "2026-12-05T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-05T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]
+
+2026-12-04T02:38:05.972Z second observation, 21s later; task poll 5s and workflow sweep 15s
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:d130c34f-ef2b-4d49-9f65-bb2c8c26c826", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "failed", "last_run_error": "Missed a scheduled run because the server was not running at that time.", "next_run_at": "2026-12-05T02:34:00.000Z"}, {"task_id": "scheduled-task:cb246054-c03f-4860-9b0c-af58fe41d592", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 1, "last_run_at": "2026-12-03T02:34:00.000Z", "last_run_status": "failed", "last_run_error": "Run was interrupted by a server restart.", "next_run_at": "2026-12-05T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-05T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]

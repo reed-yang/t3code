@@ -1,0 +1,56 @@
+
+2026-12-04T02:31:06.971Z as written by server, before stop
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:e35d45a8-82c4-4b03-b747-ebb068103432", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-04T02:34:00.000Z"}, {"task_id": "scheduled-task:13cee178-ad84-4e97-bc61-a8e209de1704", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-04T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-04T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]
+
+2026-12-04T02:31:07.209Z committed offline edits; no other direct database writes
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:e35d45a8-82c4-4b03-b747-ebb068103432", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": null, "last_run_status": "never", "last_run_error": null, "next_run_at": "2026-12-03T02:34:00.000Z"}, {"task_id": "scheduled-task:13cee178-ad84-4e97-bc61-a8e209de1704", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 0, "last_run_at": "2026-12-03T02:34:00.000Z", "last_run_status": "running", "last_run_error": null, "next_run_at": "2026-12-03T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-03T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[]
+
+2026-12-04T02:37:44.967Z first post-restart observation
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:e35d45a8-82c4-4b03-b747-ebb068103432", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 1, "last_run_at": "2026-12-04T02:37:07.808Z", "last_run_status": "succeeded", "last_run_error": null, "next_run_at": "2026-12-05T02:34:00.000Z"}, {"task_id": "scheduled-task:13cee178-ad84-4e97-bc61-a8e209de1704", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 2, "last_run_at": "2026-12-04T02:37:07.960Z", "last_run_status": "succeeded", "last_run_error": null, "next_run_at": "2026-12-05T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-05T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[{"run_id": "174025db709f2468f54fc0dab345399d", "workflow": "record-tick", "idempotency_key": "trigger:record-tick/daily:02:34:all:2026-12-04T02:34:00.000Z", "status": "completed", "input_json": "{\"scheduledAt\":\"2026-12-04T02:34:00.000Z\"}", "result_json": "{\"scheduledAt\":\"2026-12-04T02:34:00.000Z\"}", "started_at": "2026-12-04T02:37:07.758Z"}]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "title": "Daily check", "provider_instance_id": "devReplay", "created_at": "2026-12-04T02:37:07.925Z"}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "title": "Interrupted check", "provider_instance_id": "devReplay", "created_at": "2026-12-04T02:37:07.979Z"}]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "run_id": "run:thread:thread%3Aproject%3A07efcd72-41bc-480f-954d-f92895076410%3A9e278d18-2bd4-4ea7-9a47-19145118728c:ordinal:1", "provider_instance_id": "devReplay", "status": "completed", "requested_at": "2026-12-04T02:37:07.927Z", "completed_at": "2026-12-04T02:37:08.750Z"}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "run_id": "run:thread:thread%3Aproject%3A07efcd72-41bc-480f-954d-f92895076410%3A8d092c1c-5204-469f-ad56-c8db0c832975:ordinal:1", "provider_instance_id": "devReplay", "status": "completed", "requested_at": "2026-12-04T02:37:07.979Z", "completed_at": "2026-12-04T02:37:08.810Z"}]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "role": "assistant", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "role": "user", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "role": "assistant", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "role": "user", "count": 1}]
+
+2026-12-04T02:38:05.972Z second observation, 21s later; task poll 5s and workflow sweep 15s
+SELECT task_id,title,enabled,model_selection_json,schedule_json,run_count,last_run_at,last_run_status,last_run_error,next_run_at FROM scheduled_tasks ORDER BY title;
+[{"task_id": "scheduled-task:e35d45a8-82c4-4b03-b747-ebb068103432", "title": "Daily check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 1, "last_run_at": "2026-12-04T02:37:07.808Z", "last_run_status": "succeeded", "last_run_error": null, "next_run_at": "2026-12-05T02:34:00.000Z"}, {"task_id": "scheduled-task:13cee178-ad84-4e97-bc61-a8e209de1704", "title": "Interrupted check", "enabled": 1, "model_selection_json": "{\"instanceId\":\"devReplay\",\"model\":\"command-output\"}", "schedule_json": "{\"type\":\"fixed_time\",\"timeOfDay\":\"02:34\"}", "run_count": 2, "last_run_at": "2026-12-04T02:37:07.960Z", "last_run_status": "succeeded", "last_run_error": null, "next_run_at": "2026-12-05T02:34:00.000Z"}]
+SELECT trigger_id,next_at FROM workflow_triggers ORDER BY trigger_id;
+[{"trigger_id": "record-tick/daily:02:34:all", "next_at": "2026-12-05T02:34:00.000Z"}]
+SELECT run_id,workflow,idempotency_key,status,input_json,result_json,started_at FROM workflow_runs ORDER BY started_at;
+[{"run_id": "174025db709f2468f54fc0dab345399d", "workflow": "record-tick", "idempotency_key": "trigger:record-tick/daily:02:34:all:2026-12-04T02:34:00.000Z", "status": "completed", "input_json": "{\"scheduledAt\":\"2026-12-04T02:34:00.000Z\"}", "result_json": "{\"scheduledAt\":\"2026-12-04T02:34:00.000Z\"}", "started_at": "2026-12-04T02:37:07.758Z"}]
+SELECT thread_id,title,provider_instance_id,created_at FROM orchestration_v2_projection_threads ORDER BY created_at;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "title": "Daily check", "provider_instance_id": "devReplay", "created_at": "2026-12-04T02:37:07.925Z"}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "title": "Interrupted check", "provider_instance_id": "devReplay", "created_at": "2026-12-04T02:37:07.979Z"}]
+SELECT thread_id,run_id,provider_instance_id,status,requested_at,completed_at FROM orchestration_v2_projection_runs ORDER BY requested_at;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "run_id": "run:thread:thread%3Aproject%3A07efcd72-41bc-480f-954d-f92895076410%3A9e278d18-2bd4-4ea7-9a47-19145118728c:ordinal:1", "provider_instance_id": "devReplay", "status": "completed", "requested_at": "2026-12-04T02:37:07.927Z", "completed_at": "2026-12-04T02:37:08.750Z"}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "run_id": "run:thread:thread%3Aproject%3A07efcd72-41bc-480f-954d-f92895076410%3A8d092c1c-5204-469f-ad56-c8db0c832975:ordinal:1", "provider_instance_id": "devReplay", "status": "completed", "requested_at": "2026-12-04T02:37:07.979Z", "completed_at": "2026-12-04T02:37:08.810Z"}]
+SELECT thread_id,role,count(*) AS count FROM orchestration_v2_projection_messages GROUP BY thread_id,role ORDER BY thread_id,role;
+[{"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "role": "assistant", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:8d092c1c-5204-469f-ad56-c8db0c832975", "role": "user", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "role": "assistant", "count": 1}, {"thread_id": "thread:project:07efcd72-41bc-480f-954d-f92895076410:9e278d18-2bd4-4ea7-9a47-19145118728c", "role": "user", "count": 1}]
